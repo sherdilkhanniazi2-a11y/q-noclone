@@ -44,7 +44,40 @@ cannot be copied, due to the No-Cloning Theorem of physics.
   with a Trusted Execution Environment, until the Quantum Internet is available.
 - **Phase 3:** Full migration to the quantum network.
 
-## Demo Simulation
+## Library v1.0 — `qnoclone` (NEW)
+
+The demo is now a proper tested Python library. Install it:
+
+```bash
+pip install -e .
+```
+
+Quickstart:
+
+```python
+from qnoclone import Wallet
+
+wallet = Wallet("Sher Dil Khan")
+wallet.create_pair()        # Step A — fresh entangled pair
+proof = wallet.generate_proof()   # Step B — one-time proof
+wallet.verify_proof(proof)  # True
+wallet.spend(0.5)           # Step B + C — spend, pair destroyed
+wallet.attempt_replay()     # raises ReplayError — old proof is useless
+wallet.attempt_copy()       # raises CopyAttemptError — no-cloning
+```
+
+- **Package:** `qnoclone/` — `wallet.py`, `proof.py`, `errors.py`
+- **Tests:** `tests/` — 24 pytest tests, all passing (`python -m pytest`)
+- **Tutorial:** [`TUTORIAL.md`](TUTORIAL.md) — step-by-step, beginner friendly
+- **Demo:** `q-noclone-demo.py` — same demo as before, now a thin wrapper over the library
+
+> **Honest note:** the library is a **classical simulation** of the
+> protocol's logic, not real quantum computing. It enforces the
+> protocol's rules (one pair = one spend, pair destroyed on spend,
+> replay and copy attacks fail) so developers can run, test and extend
+> them today. The real protocol needs a quantum network.
+
+## Demo Simulation (original)
 
 `q-noclone-demo.py` is a **simulation** of the protocol's logic — not real
 quantum computing. It shows:
@@ -68,6 +101,10 @@ The full draft paper (PDF) is published on Zenodo:
 - **DOI:** [10.5281/zenodo.24865921](https://doi.org/10.5281/zenodo.24865921)
 - **Record:** https://zenodo.org/records/24865921
 - Published 5 December 2026, Preprint, Open Access (CC BY 4.0)
+
+## Video
+
+Grant proposal video (37 seconds): https://youtu.be/yJGuc3rn8aM
 
 ## Contact
 
