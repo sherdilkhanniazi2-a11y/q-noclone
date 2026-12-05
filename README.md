@@ -63,8 +63,11 @@ python3 q-noclone-demo.py
 
 ## Full Paper
 
-The full draft paper (PDF) is published with a DOI on Zenodo — link to be
-added here once published.
+The full draft paper (PDF) is published on Zenodo:
+
+- **DOI:** [10.5281/zenodo.24865921](https://doi.org/10.5281/zenodo.24865921)
+- **Record:** https://zenodo.org/records/24865921
+- Published 5 December 2026, Preprint, Open Access (CC BY 4.0)
 
 ## Contact
 
